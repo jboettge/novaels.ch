@@ -15,28 +15,28 @@ export const UI: Record<Lang, Record<string, string>> = {
     impressum: 'Impressum', geraet: 'Gerät abmelden', entwurf: 'Entwurf: Diese Seite ist in Bearbeitung. Markierte Angaben sind Platzhalter.',
     stand: 'Stand', verantwortlich: 'Verantwortlich', anbieterHinweis: 'Angaben aus b-re.ch übernommen, bitte bestätigen',
     firma: 'Firma', adresse: 'Adresse', land: 'Land', uid: 'UID', email: 'E-Mail', telefon: 'Telefon',
-    nichtGefunden: 'Seite nicht gefunden', zurueck: 'Zur Startseite', menu: 'Menü', anleitungen: 'Zu den Anleitungen (Anmeldung erforderlich)',
+    nichtGefunden: 'Seite nicht gefunden', zurueck: 'Zur Startseite', menu: 'Menü', anleitungen: 'Für Berechtigte: Anleitungen (Anmeldung erforderlich)',
   },
   fr: {
     sprache: 'Français', start: 'Accueil', doku: 'Documentation', support: 'Support', datenschutz: 'Confidentialité',
     impressum: 'Mentions légales', geraet: 'Désinscrire l’appareil', entwurf: 'Brouillon : cette page est en cours de rédaction. Les éléments marqués sont provisoires.',
     stand: 'État', verantwortlich: 'Responsable', anbieterHinweis: 'Données reprises de b-re.ch, à confirmer',
     firma: 'Entreprise', adresse: 'Adresse', land: 'Pays', uid: 'IDE', email: 'E-mail', telefon: 'Téléphone',
-    nichtGefunden: 'Page introuvable', zurueck: 'Retour à l’accueil', menu: 'Menu', anleitungen: 'Vers les guides (connexion requise)',
+    nichtGefunden: 'Page introuvable', zurueck: 'Retour à l’accueil', menu: 'Menu', anleitungen: 'Pour les personnes autorisées : guides (connexion requise)',
   },
   it: {
     sprache: 'Italiano', start: 'Home', doku: 'Documentazione', support: 'Supporto', datenschutz: 'Privacy',
     impressum: 'Note legali', geraet: 'Disattivare il dispositivo', entwurf: 'Bozza: questa pagina è in fase di elaborazione. Le indicazioni evidenziate sono provvisorie.',
     stand: 'Stato', verantwortlich: 'Titolare', anbieterHinweis: 'Dati ripresi da b-re.ch, da confermare',
     firma: 'Azienda', adresse: 'Indirizzo', land: 'Paese', uid: 'IDI', email: 'E-mail', telefon: 'Telefono',
-    nichtGefunden: 'Pagina non trovata', zurueck: 'Torna alla home', menu: 'Menu', anleitungen: 'Vai alle istruzioni (accesso richiesto)',
+    nichtGefunden: 'Pagina non trovata', zurueck: 'Torna alla home', menu: 'Menu', anleitungen: 'Per le persone autorizzate: istruzioni (accesso richiesto)',
   },
   en: {
     sprache: 'English', start: 'Home', doku: 'Documentation', support: 'Support', datenschutz: 'Privacy',
     impressum: 'Imprint', geraet: 'Unregister device', entwurf: 'Draft: this page is being prepared. Highlighted details are placeholders.',
     stand: 'Last updated', verantwortlich: 'Controller', anbieterHinweis: 'Details taken from b-re.ch, to be confirmed',
     firma: 'Company', adresse: 'Address', land: 'Country', uid: 'Business ID (UID)', email: 'Email', telefon: 'Phone',
-    nichtGefunden: 'Page not found', zurueck: 'Back to home', menu: 'Menu', anleitungen: 'Go to the guides (sign-in required)',
+    nichtGefunden: 'Page not found', zurueck: 'Back to home', menu: 'Menu', anleitungen: 'For authorised users: guides (sign-in required)',
   },
 };
 
