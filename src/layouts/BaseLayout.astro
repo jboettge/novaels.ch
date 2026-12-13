@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { SITE, UI, LANGS, getSeiten, getEinstellungen, seiteUrl, type Lang } from '../lib/site';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  path: string;
+  alternates?: { lang: Lang; url: string }[];
+  seite?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description = '', path, alternates = [], seite = '', noindex = false } = Astro.props;
+const t = UI[lang];
+const alle = await getSeiten();
+const e = await getEinstellungen();
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonical = `${SITE.url}${path === '/' ? '/' : path}`;
+const robots = e.entwurf || noindex ? 'noindex, follow' : 'index, follow';
+const nav = [
+  { key: 'doku', label: t.doku },
+  { key: 'support', label: t.support },
+];
+const footer = [
+  { key: 'impressum', label: t.impressum },
+  { key: 'datenschutz', label: t.datenschutz },
+  { key: 'geraet', label: t.geraet },
+];
+const sprachLink = (l: Lang) => alternates.find(a => a.lang === l)?.url ?? seiteUrl(alle, l, 'start');
+const xDefault = alternates.find(a => a.lang === 'de');
+---
+<!DOCTYPE html>
+<html lang={lang === 'de' ? 'de-CH' : lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={robots} />
+  {alternates.map(a => <link rel="alternate" hreflang={a.lang} href={`${SITE.url}${a.url}`} />)}
+  {xDefault && <link rel="alternate" hreflang="x-default" href={`${SITE.url}${xDefault.url}`} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonical} />
+  <meta name="theme-color" content="#1f4e8c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#main">{lang === 'de' ? 'Zum Inhalt springen' : lang === 'fr' ? 'Aller au contenu' : lang === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
+  {e.entwurf && <div class="draft-banner" role="note"><div class="container">{t.entwurf}</div></div>}
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href={seiteUrl(alle, lang, 'start')}>Nova<span>ELS</span></a>
+      <nav aria-label={t.menu} class="nav">
+        {nav.map(n => <a href={seiteUrl(alle, lang, n.key)} aria-current={seite === n.key ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <nav class="langs" aria-label="Sprache / Langue / Lingua / Language">
+        {LANGS.map(l => (
+          <a href={sprachLink(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={UI[l].sprache}>{l.toUpperCase()}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© {new Date().getFullYear()} {e.anbieter || 'NovaELS'}</span>
+      <nav class="footer-links">
+        {footer.map(f => <a href={seiteUrl(alle, lang, f.key)}>{f.label}</a>)}
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+.site-header { border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 50; }
+.header-inner { display: flex; align-items: center; gap: 24px; min-height: var(--nav-h); flex-wrap: wrap; }
+.wordmark { font-size: 24px; font-weight: 800; color: var(--dark); text-decoration: none; letter-spacing: -0.02em; margin-right: auto; }
+.wordmark span { color: var(--accent); }
+.nav { display: flex; gap: 20px; }
+.nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 16px; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.langs { display: flex; gap: 4px; }
+.langs a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 4px 7px; border-radius: 4px; }
+.langs a:hover { color: var(--accent); }
+.langs a[aria-current="true"] { background: var(--accent-pale); color: var(--accent); }
+.site-footer { background: var(--dark); color: rgba(255, 255, 255, 0.75); font-size: 15px; padding: 28px 0; }
+.footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+.footer-links a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 700px) {
+  .header-inner { gap: 10px 16px; padding: 10px 16px; }
+  .nav { order: 3; width: 100%; }
+}
+</style>

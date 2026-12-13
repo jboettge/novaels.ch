@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSeiten, getEinstellungen, uebersetzungen, UI, type Seite } from '../lib/site';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const alle = await getSeiten();
+  return alle.map(s => ({ params: { pfad: s.url === '/' ? undefined : s.url.slice(1) }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: Seite };
+const alle = await getSeiten();
+const e = await getEinstellungen();
+const t = UI[s.sprache];
+const alternates = uebersetzungen(alle, s.seite).map(x => ({ lang: x.sprache, url: x.url }));
+const zeigtAnbieter = s.seite === 'impressum' || s.seite === 'datenschutz';
+const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const wert = (v: string, name: string) => (v ? esc(v) : `<mark class="placeholder">[PLATZHALTER: ${esc(name)}]</mark>`);
+---
+<BaseLayout lang={s.sprache} title={s.titel} description={s.beschreibung} path={s.url} alternates={alternates} seite={s.seite}>
+  <section class="page-head">
+    <div class="container">
+      <h1>{s.titel}</h1>
+      {s.stand && <p class="meta" set:html={`${t.stand}: ${esc(s.stand).replace(/\[PLATZHALTER[^\]]*\]/g, m => `<mark class="placeholder">${m}</mark>`)}`} />}
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="prose">
+      {zeigtAnbieter && (
+        <dl class="facts" aria-label={s.seite === 'datenschutz' ? t.verantwortlich : t.firma}>
+          {s.seite === 'datenschutz' && <p class="facts-title"><strong>{t.verantwortlich}</strong></p>}
+          <dt>{t.firma}</dt><dd set:html={wert(e.anbieter, t.firma)} />
+          <dt>{t.adresse}</dt><dd set:html={`${wert(e.adresse, t.adresse)}, ${wert(e.plz_ort, t.adresse)}, ${wert(e.land, t.land)}`} />
+          <dt>{t.email}</dt><dd>{e.email ? <a href={`mailto:${e.email}`}>{e.email}</a> : <mark class="placeholder">[PLATZHALTER: {t.email}]</mark>}</dd>
+          {e.telefon && <><dt>{t.telefon}</dt><dd>{e.telefon}</dd></>}
+          {s.seite === 'impressum' && <><dt>{t.uid}</dt><dd set:html={wert(e.uid, t.uid)} /></>}
+          {!e.anbieter_bestaetigt && <p class="hint"><mark class="placeholder">[PLATZHALTER: {t.anbieterHinweis}]</mark></p>}
+        </dl>
+      )}
+
+      {s.seite === 'support' && (
+        <dl class="facts" aria-label={t.email}>
+          <dt>{t.email}</dt>
+          <dd>{e.email ? <a href={`mailto:${e.email}`}>{e.email}</a> : <mark class="placeholder">[PLATZHALTER: {t.email}]</mark>}</dd>
+          {!e.anbieter_bestaetigt && <p class="hint"><mark class="placeholder">[PLATZHALTER: {t.anbieterHinweis}]</mark></p>}
+        </dl>
+      )}
+
+      <Fragment set:html={s.html} />
+
+      {s.seite === 'doku' && e.doku_url && <p><a class="btn" href={e.doku_url} rel="noopener">{t.anleitungen}</a></p>}
+    </article>
+  </div>
+</BaseLayout>
