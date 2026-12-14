@@ -1,0 +1,20 @@
+name = "novaels-ch"
+main = "@astrojs/cloudflare/entrypoints/server"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[vars]
+# Gleiche GitHub-App wie b-re.ch (zusätzliche Callback-URL für www.novaels.ch nötig)
+PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID = "Iv23linIzmiRaaP0XN5P"
+KEYSTATIC_GITHUB_CLIENT_ID = "Iv23linIzmiRaaP0XN5P"
+
+# Secrets im Dashboard (Worker → Settings → Variables and Secrets, Typ «Secret»):
+#   KEYSTATIC_GITHUB_CLIENT_SECRET
+#   KEYSTATIC_SECRET
