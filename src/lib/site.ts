@@ -20,14 +20,14 @@ export const UI: Record<Lang, Record<string, string>> = {
   fr: {
     sprache: 'Français', start: 'Accueil', doku: 'Documentation', support: 'Support', datenschutz: 'Confidentialité',
     impressum: 'Mentions légales', geraet: 'Désinscrire l’appareil', entwurf: 'Brouillon : cette page est en cours de rédaction. Les éléments marqués sont provisoires.',
-    stand: 'État', verantwortlich: 'Responsable', anbieterHinweis: 'Données reprises de b-re.ch, à confirmer',
+    stand: 'Mise à jour', verantwortlich: 'Responsable', anbieterHinweis: 'Données reprises de b-re.ch, à confirmer',
     firma: 'Entreprise', adresse: 'Adresse', land: 'Pays', uid: 'IDE', email: 'E-mail', telefon: 'Téléphone',
     nichtGefunden: 'Page introuvable', zurueck: 'Retour à l’accueil', menu: 'Menu', anleitungen: 'Pour les personnes autorisées : guides (connexion requise)',
   },
   it: {
     sprache: 'Italiano', start: 'Home', doku: 'Documentazione', support: 'Supporto', datenschutz: 'Privacy',
     impressum: 'Note legali', geraet: 'Disattivare il dispositivo', entwurf: 'Bozza: questa pagina è in fase di elaborazione. Le indicazioni evidenziate sono provvisorie.',
-    stand: 'Stato', verantwortlich: 'Titolare', anbieterHinweis: 'Dati ripresi da b-re.ch, da confermare',
+    stand: 'Aggiornamento', verantwortlich: 'Titolare', anbieterHinweis: 'Dati ripresi da b-re.ch, da confermare',
     firma: 'Azienda', adresse: 'Indirizzo', land: 'Paese', uid: 'IDI', email: 'E-mail', telefon: 'Telefono',
     nichtGefunden: 'Pagina non trovata', zurueck: 'Torna alla home', menu: 'Menu', anleitungen: 'Per le persone autorizzate: istruzioni (accesso richiesto)',
   },
